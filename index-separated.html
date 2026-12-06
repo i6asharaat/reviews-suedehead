@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Wording — Reviews</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app-shell">
+    <!-- iOS Large Navigation Title -->
+    <header class="nav-header">
+        <div>
+            <div class="nav-kicker">Store Archive</div>
+            <h1 class="nav-large-title">Wording.</h1>
+        </div>
+        <div class="sync-badge">
+            <span class="sync-dot" id="syncDot"></span>
+            <span id="syncText">Live</span>
+        </div>
+    </header>
+
+    <!-- iOS Bento Widgets -->
+    <div class="widget-grid">
+        <div class="ios-widget">
+            <span class="widget-label">Note</span>
+            <p class="widget-quote">“There is a light that never goes out.”</p>
+            <span class="widget-sub">Public Impressions</span>
+        </div>
+
+        <div class="ios-widget widget-dark">
+            <span class="widget-label">Rating</span>
+            <div class="score-big" id="avgRating">0.0</div>
+            <div class="score-count" id="totalReviews">0 ulasan</div>
+        </div>
+    </div>
+
+    <!-- iOS Launcher App Icons (Filter) -->
+    <div class="launcher-grid" id="launcherGrid">
+        <button type="button" class="launcher-item active" data-filter="all">
+            <div class="squircle">All</div>
+            <span class="launcher-text">Semua</span>
+        </button>
+        <button type="button" class="launcher-item" data-filter="5">
+            <div class="squircle">5★</div>
+            <span class="launcher-text">Charming</span>
+        </button>
+        <button type="button" class="launcher-item" data-filter="4">
+            <div class="squircle">4★</div>
+            <span class="launcher-text">Pleasant</span>
+        </button>
+        <button type="button" class="launcher-item" data-filter="low">
+            <div class="squircle">1–3★</div>
+            <span class="launcher-text">Miserable</span>
+        </button>
+    </div>
+
+    <!-- iOS Grouped Inset List -->
+    <div class="section-header">
+        <span class="section-heading">Ulasan Pengunjung</span>
+        <span class="section-pill" id="activeFilterLabel">Semua</span>
+    </div>
+
+    <div class="grouped-list" id="reviewList">
+        <div class="empty-state">Memuat ulasan...</div>
+    </div>
+
+    <!-- Home Page Dots & Floating iOS Dock -->
+    <div class="dock-wrapper">
+        <div class="page-dots">
+            <span class="dot active"></span>
+            <span class="dot"></span>
+        </div>
+        <div class="ios-dock">
+            <button type="button" class="dock-cta" id="openSheetBtn">
+                <span>＋</span> Tulis Ulasan
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- iOS Modal Bottom Sheet -->
+<div class="modal-backdrop" id="sheetBackdrop"></div>
+<div class="ios-sheet" id="reviewSheet">
+    <div class="grab-bar"></div>
+    <div class="sheet-header">
+        <span class="sheet-heading">Tulis Ulasan</span>
+        <button type="button" class="close-pill" id="closeSheetBtn">✕</button>
+    </div>
+
+    <form id="reviewForm">
+        <div class="rating-card">
+            <div class="stars-container" id="starRow">
+                <button type="button" class="star-tile" data-rating="1">★</button>
+                <button type="button" class="star-tile" data-rating="2">★</button>
+                <button type="button" class="star-tile" data-rating="3">★</button>
+                <button type="button" class="star-tile" data-rating="4">★</button>
+                <button type="button" class="star-tile" data-rating="5">★</button>
+            </div>
+            <div class="lyric-caption" id="lyricHint">Ketuk bintang untuk memberi nilai</div>
+        </div>
+
+        <div class="input-group">
+            <div class="field-box">
+                <input type="text" class="ios-input" id="authorInput" placeholder="Nama kamu (opsional)" maxlength="40">
+            </div>
+            <div class="field-box">
+                <textarea class="ios-textarea" id="commentInput" placeholder="Bagikan pendapat jujurmu tentang toko Wording..." required maxlength="300"></textarea>
+            </div>
+        </div>
+
+        <button type="submit" class="submit-cta" id="submitBtn">Publikasikan</button>
+    </form>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
